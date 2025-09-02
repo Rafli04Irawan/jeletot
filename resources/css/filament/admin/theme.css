@@ -1,0 +1,16 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.fi-sidebar {
+    @apply bg-gray-900 text-white;
+}
+
+.fi-sidebar-item a {
+    @apply text-gray-300;
+}
+
+.fi-sidebar-item-active > a {
+    @apply bg-gray-800 text-orange-400;
+}
