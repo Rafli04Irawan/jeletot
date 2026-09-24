@@ -13,6 +13,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'Admin',
             'Super Admin',
             'Korwil',
+            'User',
         ];
 
         foreach ($roles as $role) {

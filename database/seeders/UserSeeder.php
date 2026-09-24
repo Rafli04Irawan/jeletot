@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\User;
-use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
 
 
@@ -12,30 +11,22 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        Role::firstOrCreate(['name' => 'Admin']);
-        Role::firstOrCreate(['name' => 'Korwil']);
-       
-
-        
-        // Admin
-        $admin = User::firstOrCreate(
+        $admin = User::updateOrCreate(
             ['email' => 'admin@gmail.com'],
             [
                 'name' => 'Super Admin',
                 'password' => Hash::make('admin'),
-                
             ]
         );
-        $admin->assignRole('Super Admin');
+        $admin->syncRoles('Admin');
 
-        // Pimcab
-        $pimcab = User::firstOrCreate(
-            ['email' => 'korwil@gmail.com'],
+        $user = User::updateOrCreate(
+            ['email' => 'user@gmail.com'],
             [
-                'name' => 'Koordinator Wilayah 1',
-                'password' => Hash::make('korwil'),
+                'name' => 'User',
+                'password' => Hash::make('user'),
             ]
         );
-        $pimcab->assignRole('Korwil');
+        $user->syncRoles('User');
     }
 }

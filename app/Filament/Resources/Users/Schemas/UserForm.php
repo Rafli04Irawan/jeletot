@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Schemas;
 
 use Filament\Forms;
 use Filament\Schemas\Schema;
+use Illuminate\Database\Eloquent\Builder;
 
 class UserForm
 {
@@ -32,7 +33,12 @@ class UserForm
                 Forms\Components\Select::make('roles')
                     ->label('Roles')
                     ->multiple()
-                    ->relationship('roles', 'name')
+                    ->relationship(
+                        'roles',
+                        'name',
+                        modifyQueryUsing: fn (Builder $query) => $query->whereIn('name', ['User', 'Korwil'])
+                    )
+                    ->required()
                     ->preload(),
 
                 Forms\Components\Select::make('permissions')

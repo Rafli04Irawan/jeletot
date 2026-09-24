@@ -56,7 +56,7 @@ class KoperasisTable
                     ->disabled(function () {
                         /** @var \App\Models\User|null $user */
                         $user = Auth::user();
-                        return ! $user || ! $user->hasRole('Super Admin');
+                        return ! $user || ! $user->hasAnyRole(['Admin', 'Super Admin']);
                     }),
 
                 // Persetujuan Korwil
@@ -69,7 +69,7 @@ class KoperasisTable
                     ->disabled(function () {
                         /** @var \App\Models\User|null $user */
                         $user = Auth::user();
-                        return ! $user || ! $user->hasRole('Korwil');
+                        return ! $user || ! $user->hasAnyRole(['Admin', 'Korwil', 'Super Admin']);
                     }),
             ])
             ->filters([
